@@ -3958,6 +3958,7 @@ function tokensOf(files, file) {
 				type,
 				value: node.$value,
 				description: typeof node.$description === "string" ? node.$description : "",
+				...typeof node.$deprecated === "boolean" || typeof node.$deprecated === "string" ? { deprecated: node.$deprecated } : {},
 				...typeof identity === "string" ? { originalPath: identity } : {}
 			});
 			return;
